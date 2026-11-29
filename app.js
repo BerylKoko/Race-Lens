@@ -1,4 +1,3 @@
-/* Interactive F1 race replay. Data.js contains historical reference data. */
 (() => {
     'use strict';
     const $ = (id) => document.getElementById(id);
@@ -98,8 +97,8 @@
         let name = d.startTyre;
         if (change && lap >= change && d.newTyre)
             name = d.newTyre;
-        // For multi-stop runners, count age from most recent recorded stop;
-        // tyre age is inferred only, never interpreted as measured degradation.
+        // Count tyre age from the most recent stop.
+
         const newest = lastPit(d, lap);
         const age = newest === null ? lap : lap - newest + 1;
         return { name, age };
@@ -252,7 +251,7 @@
         chosen.forEach(code => {
             const d = driver(code);
             const rank = order.indexOf(code);
-            // VISUAL ONLY: evenly spaced schematic markers moving along illustrative curve.
+
             const frac = ((state.lap / 50) * 1.8 + .15 - rank * .021 + 4) % 1;
             const point = path.getPointAtLength(frac * length);
             const btn = document.createElement('button');
@@ -283,6 +282,7 @@
             ownGap === 0 ? `${d.name} is P1.${typeof nextGap === 'number' ? ` ${fmtShort(nextGap)} seconds ahead of second place.` : ''}` :
                 typeof ownGap === 'number' ? `${d.name} is P${p} and ${fmtShort(ownGap)} seconds behind the leader.` :
                     `${d.name} is P${p}.`;
+        $('compareToggle').classList.toggle('hidden', state.showCompare);
         $('compareToggle').setAttribute('aria-expanded', String(state.showCompare));
         $('compareInline').classList.toggle('hidden', !state.showCompare);
         $('compareInline').setAttribute('aria-hidden', String(!state.showCompare));
@@ -346,6 +346,9 @@
         moveMarkers();
         if (open) {
             $('compareInline').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            $('compareClose').focus({ preventScroll: true });
+        } else {
+            $('compareToggle').focus({ preventScroll: true });
         }
     }
     function configureTyres() {
@@ -769,7 +772,7 @@
             }
             renderReplay();
         }
-        catch (err) { /* verified local FIA checkpoints remain available offline */ }
+        catch (err) { /* Use local data if the request fails. */ }
     }
     function init() {
         buildSelect($('driverSelect'), state.focused);
