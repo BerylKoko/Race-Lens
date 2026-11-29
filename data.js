@@ -1,7 +1,3 @@
-/* Race Lens — scoped 2025 Las Vegas Grand Prix reference fixture.
-   Sources: FIA qualifying classification, FIA pit-stop detail, FIA race lap chart;
-   F1 official amended race result. Lap positions here are deliberately SELECTED
-   historical checkpoints, not an export of an entire lap table. */
 const RACE = {
     title: '2025 Las Vegas Grand Prix',
     venue: 'Las Vegas Strip Circuit',
@@ -19,9 +15,6 @@ const RACE = {
         lapTimes: 'https://api.jolpi.ca/ergast/f1/2025/22/laps/?limit=2000'
     }
 };
-// Each driver row includes the car number, team, tyre plan, and Q1/Q2/Q3 times.
-// A null qualifying time means the driver did not record a time in that session.
-// Q1–Q3 official best session times; missing rounds mean driver was eliminated.
 const DRIVERS = [
     [
         'VER',
@@ -346,9 +339,6 @@ const MAX_LAP = {
     LAW: 49,
     COL: 49
 };
-// Selected verified ON-TRACK running orders, by car number, at lap completion.
-// The interface never fabricates intermediate order changes: it explicitly shows
-// the last verified checkpoint when the slider is between snapshots.
 const ORDERS = {
     1: '1 63 4 55 6 30 81 87 16 14 27 31 44 12 23 43 10 22 5',
     2: '1 63 4 55 6 81 87 16 14 27 31 44 23 12 43 30 10 22 5',
@@ -369,9 +359,6 @@ const ORDERS = {
 Object.entries(ORDERS).forEach(([k, s]) => {
     ORDERS[k] = s.split(' ').map(num => BY_NUM[Number(num)]?.code).filter(Boolean);
 });
-// Selective FIA race history timing checkpoints; gaps to race leader, seconds.
-// Unlisted laps can be populated at runtime from historical per-lap times.
-// Race chart gaps reflect ON-TRACK timing, before post-race penalties. 'PIT' flags a pit crossing.
 const GAPS = {
     1: {
         VER: 0,
@@ -419,8 +406,6 @@ const GAPS = {
         GAS: 91.702
     }
 };
-// Best race sector times (not necessarily from the same lap): sourced from
-// F1 2025 Las Vegas results dataset on mclarenf-1.com.
 const SECTORS = {
     VER: [26.350, 31.156, 35.859],
     NOR: [26.651, 31.177, 35.938],
